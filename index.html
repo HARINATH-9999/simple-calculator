@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Pro Calculator</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(135deg, #1e1e2f, #3a3a5f);
+            color: white;
+            text-align: center;
+            margin-top: 100px;
+        }
+        .box {
+            background: #2c2c3e;
+            padding: 30px;
+            border-radius: 15px;
+            display: inline-block;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+        }
+        input {
+            padding: 10px;
+            margin: 10px;
+            border-radius: 8px;
+            border: none;
+            width: 200px;
+        }
+        button {
+            padding: 10px 15px;
+            margin: 5px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            background: #5a5aff;
+            color: white;
+            font-weight: bold;
+        }
+        button:hover {
+            background: #7a7aff;
+        }
+        #result {
+            margin-top: 20px;
+            font-size: 22px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="box">
+        <h1>⚡ Pro Calculator</h1>
+
+        <input type="number" id="num1" placeholder="First number"><br>
+        <input type="number" id="num2" placeholder="Second number"><br>
+
+        <button onclick="add()">+</button>
+        <button onclick="subtract()">−</button>
+        <button onclick="multiply()">×</button>
+        <button onclick="divide()">÷</button>
+
+        <div id="result"></div>
+    </div>
+
+    <script>
+        function getValues() {
+            let a = Number(document.getElementById("num1").value);
+            let b = Number(document.getElementById("num2").value);
+            return [a, b];
+        }
+
+        function add() {
+            let [a, b] = getValues();
+            document.getElementById("result").innerText = "Result: " + (a + b);
+        }
+
+        function subtract() {
+            let [a, b] = getValues();
+            document.getElementById("result").innerText = "Result: " + (a - b);
+        }
+
+        function multiply() {
+            let [a, b] = getValues();
+            document.getElementById("result").innerText = "Result: " + (a * b);
+        }
+
+        function divide() {
+            let [a, b] = getValues();
+            if (b === 0) {
+                document.getElementById("result").innerText = "Cannot divide by zero";
+            } else {
+                document.getElementById("result").innerText = "Result: " + (a / b);
+            }
+        }
+    </script>
+
+</body>
+</html>
